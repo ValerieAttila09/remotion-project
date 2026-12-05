@@ -1,10 +1,19 @@
 import { Composition } from "remotion";
 import { TitleReveal } from "../components/TitleReveal";
+import { AppleTribute } from "./AppleTribute";
 import { PromoVideo } from "./PromoVideo";
 
 export const RemotionRoot = () => {
   return (
     <>
+      <Composition
+        id="AppleTribute"
+        component={AppleTribute}
+        durationInFrames={450}
+        fps={30}
+        width={1280}
+        height={720}
+      />
       <Composition
         id="PromoVideo"
         component={PromoVideo}

@@ -1,14 +1,21 @@
+import { BasicCaptions } from "./basic-captions.element";
 import { MovingWaves } from "./moving-waves.element";
+import { Audio } from "@remotion/media";
+import type { Caption } from "@remotion/captions";
+import promoCaptionsData from "./promo-captions.json";
 import {
   AbsoluteFill,
   Easing,
   Interactive,
   interpolate,
   Series,
+  staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
 import { TitleReveal } from "../components/TitleReveal";
+
+const promoCaptions: Caption[] = promoCaptionsData;
 
 export type PromoVideoProps = {
   title: string;
@@ -31,7 +38,7 @@ const FeaturesScene = () => {
       <Interactive.Div
         name="Features heading"
         style={{
-          fontSize: 64,
+          fontSize: 54,
           fontWeight: 800,
           marginBottom: 44,
           textAlign: "center",
@@ -64,7 +71,7 @@ const FeaturesScene = () => {
                 easing: Easing.bezier(0.16, 1, 0.3, 1),
               },
             ),
-            width: 760,
+            width: 900,
           }}
         >
           01 - Otomatiskan tugas berulang
@@ -93,7 +100,7 @@ const FeaturesScene = () => {
                 easing: Easing.bezier(0.16, 1, 0.3, 1),
               },
             ),
-            width: 760,
+            width: 900,
           }}
         >
           02 - Kolaborasi real-time
@@ -122,13 +129,37 @@ const FeaturesScene = () => {
                 easing: Easing.bezier(0.16, 1, 0.3, 1),
               },
             ),
-            width: 760,
+            width: 900,
           }}
         >
           03 - Pantau progres dalam satu dashboard
         </Interactive.Div>
       </div>
     </AbsoluteFill>
+  );
+};
+
+const BackgroundMusic = () => {
+  const frame = useCurrentFrame();
+  const { durationInFrames, fps } = useVideoConfig();
+
+  return (
+    <Audio
+      name="Background music"
+      src={staticFile("audio/bgm.mp3")}
+      durationInFrames={durationInFrames}
+      loop
+      volume={interpolate(
+        frame,
+        [0, fps, durationInFrames - fps, durationInFrames],
+        [0, 0.3, 0.3, 0],
+        {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+          easing: Easing.bezier(0.42, 0, 0.58, 1),
+        },
+      )}
+    />
   );
 };
 
@@ -143,6 +174,7 @@ export const PromoVideo = ({ title }: PromoVideoProps) => {
         from={0}
         style={{ position: "absolute" }}
       />
+      <BackgroundMusic />
       <AbsoluteFill style={{ fontFamily: "Arial, Helvetica, sans-serif" }}>
         <Series>
           <Series.Sequence
@@ -183,6 +215,15 @@ export const PromoVideo = ({ title }: PromoVideoProps) => {
           </Series.Sequence>
         </Series>
       </AbsoluteFill>
+      <BasicCaptions
+        captions={promoCaptions}
+        combineTokensWithinMilliseconds={3000}
+        width={1080}
+        durationInFrames={450}
+        name="Example word-by-word subtitles"
+        from={0}
+        style={{ bottom: 32, left: 100, position: "absolute" }}
+      />
     </>
   );
 };

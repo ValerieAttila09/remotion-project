@@ -10,9 +10,13 @@
     "studio": "remotion studio remotion/index.ts"
   },
   "dependencies": {
+    "@remotion/captions": "4.0.548",
     "@remotion/cli": "^4.0.548",
     "@remotion/effects": "4.0.548",
+    "@remotion/google-fonts": "^4.0.548",
+    "@remotion/media": "4.0.548",
     "@remotion/player": "^4.0.548",
+    "@remotion/transitions": "^4.0.548",
     "next": "16.2.4",
     "react": "19.2.4",
     "react-dom": "19.2.4",

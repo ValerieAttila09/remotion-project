@@ -1,0 +1,50 @@
+[
+  {
+    "text": "Satu",
+    "startMs": 5500,
+    "endMs": 6000,
+    "timestampMs": 5750,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": " ruang",
+    "startMs": 6000,
+    "endMs": 6500,
+    "timestampMs": 6250,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": " untuk",
+    "startMs": 6500,
+    "endMs": 7000,
+    "timestampMs": 6750,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": " kerja",
+    "startMs": 7000,
+    "endMs": 7500,
+    "timestampMs": 7250,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": " lebih",
+    "startMs": 7500,
+    "endMs": 8000,
+    "timestampMs": 7750,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": " cerdas.",
+    "startMs": 8000,
+    "endMs": 8700,
+    "timestampMs": 8350,
+    "confidence": null,
+    "pageBreakAfter": true
+  }
+]
